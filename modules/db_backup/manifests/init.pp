@@ -11,6 +11,6 @@ class db_backup (
 		onlyif      => "/usr/bin/test -f ${file}",
 		unless      => "/usr/bin/mysql -e 'DESCRIBE ${prefix}posts' ${name} > /dev/null",
 		require     => Mysql::Db[$name],
-		before      => Wp::Site[$wpdir]
+		before      => Wp::Core[$wpdir]
 	}
 }
